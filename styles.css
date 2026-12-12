@@ -1752,27 +1752,27 @@ html[dir="rtl"] .captcha-box {
   direction: ltr;
 }
 
-/* ---------- Privacy / Terms / Cookies: the island does not open ----------
+/* ---------- Privacy / Terms / Cookies / Under development: the island does not open ----------
    It stays small and shows the page name. Hovering it (or tapping it on a
    phone, or tabbing to it) makes it a little wider and shows the globe
    button inside it. The menu never opens here. These rules also replace the
    "logged out" look, so the page name is visible in both cases. */
-html body.legal-page .dynamic-island {
+html body:is(.legal-page, .dev-page) .dynamic-island {
   cursor: default;
   width: 150px;
 }
 
-html body.legal-page .dynamic-island .island-status {
+html body:is(.legal-page, .dev-page) .dynamic-island .island-status {
   visibility: visible;
   padding-inline: 0;
   transition: padding 800ms var(--island-smooth);
 }
 
-html body.legal-page .dynamic-island .island-nav {
+html body:is(.legal-page, .dev-page) .dynamic-island .island-nav {
   display: none;
 }
 
-html body.legal-page .dynamic-island .lang-toggle {
+html body:is(.legal-page, .dev-page) .dynamic-island .lang-toggle {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -1782,15 +1782,15 @@ html body.legal-page .dynamic-island .lang-toggle {
     background-color var(--island-fast) var(--island-smooth);
 }
 
-html body.legal-page .dynamic-island:is(.is-lang-open, :focus-visible, :has(:focus-visible)) {
+html body:is(.legal-page, .dev-page) .dynamic-island:is(.is-lang-open, :focus-visible, :has(:focus-visible)) {
   width: 220px;
 }
 
-html body.legal-page .dynamic-island:is(.is-lang-open, :focus-visible, :has(:focus-visible)) .island-status {
+html body:is(.legal-page, .dev-page) .dynamic-island:is(.is-lang-open, :focus-visible, :has(:focus-visible)) .island-status {
   padding-inline: 48px;
 }
 
-html body.legal-page .dynamic-island:is(.is-lang-open, :focus-visible, :has(:focus-visible)) .lang-toggle {
+html body:is(.legal-page, .dev-page) .dynamic-island:is(.is-lang-open, :focus-visible, :has(:focus-visible)) .lang-toggle {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -1798,4 +1798,9 @@ html body.legal-page .dynamic-island:is(.is-lang-open, :focus-visible, :has(:foc
     opacity 400ms var(--island-smooth) 200ms,
     visibility 0s,
     background-color var(--island-fast) var(--island-smooth);
+}
+
+/* the under-development label is longer, so give the open island more room */
+html body.dev-page .dynamic-island:is(.is-lang-open, :focus-visible, :has(:focus-visible)) {
+  width: 250px;
 }

@@ -76,4 +76,30 @@
 
   showLocalTime();
   document.addEventListener("acp:langchange", showLocalTime);
+
+  // The island stays closed. The language button only shows inside it while
+  // you hover it (mouse) or tap it (touch). Tabbing to it works too (CSS).
+  var island = document.getElementById("dynamicIsland");
+  if (island) {
+    var canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    var langTimer;
+    var showLang = function (on) {
+      clearTimeout(langTimer);
+      island.classList.toggle("is-lang-open", on);
+    };
+    if (canHover) {
+      island.addEventListener("pointerenter", function () { showLang(true); });
+      island.addEventListener("pointerleave", function () {
+        langTimer = setTimeout(function () { showLang(false); }, 350);
+      });
+    } else {
+      island.addEventListener("click", function (e) {
+        if (e.target.closest(".lang-toggle")) return;
+        showLang(!island.classList.contains("is-lang-open"));
+      });
+      document.addEventListener("click", function (e) {
+        if (!island.contains(e.target)) showLang(false);
+      });
+    }
+  }
 })();
