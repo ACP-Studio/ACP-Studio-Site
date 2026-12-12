@@ -7,6 +7,11 @@
   // 18 Nov 2026, 18:00 in Dubai (GMT+4) = 14:00 UTC. Same value as in boot.js.
   var LAUNCH_AT = window.ACP_LAUNCH_AT || Date.UTC(2026, 10, 19, 10, 0, 0);
 
+  // While the site is closed, reaching the opening time must not send the
+  // visitor to index.html (that page would send them straight back here).
+  // Keep this in step with SITE_CLOSED in boot.js.
+  var SITE_CLOSED = true;
+
   var els = {
     d: document.getElementById("cdDays"),
     h: document.getElementById("cdHours"),
@@ -21,7 +26,11 @@
   function tick() {
     var left = LAUNCH_AT - Date.now();
     if (left <= 0) {
-      location.replace("index.html");
+      if (!SITE_CLOSED) {
+        location.replace("index.html");
+      } else {
+        els.d.textContent = els.h.textContent = els.m.textContent = els.s.textContent = "00";
+      }
       return false;
     }
     var total = Math.floor(left / 1000);

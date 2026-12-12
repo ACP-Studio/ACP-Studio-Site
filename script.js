@@ -760,7 +760,7 @@ if (loginForm) {
     loginCard.classList.add("is-success");
     renderAuthLink();
     setTimeout(() => {
-      window.location.href = "closing.html";
+      window.location.href = "under-development.html";
     }, prefersReducedMotion ? 0 : 700);
   });
 }

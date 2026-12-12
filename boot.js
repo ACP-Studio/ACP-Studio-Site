@@ -68,6 +68,11 @@
   // the site in a new tab or window. "Take a look" on closing.html opens the site
   // normally (that is not a refresh), so there is no loop.
   var CLOSING_SEEN_KEY = "acpClosingSeen";
+
+  // Site closed: after login, every members page sends the visitor to
+  // under-development.html. Set to false to open the site again.
+  var SITE_CLOSED = true;
+  var CLOSED_PAGE = "under-development.html";
   var SHOW_CLOSING_NOTICE = true;
 
   function sessionWorks() {
@@ -94,6 +99,11 @@
     if (!readUser()) {
       root.style.visibility = "hidden";
       location.replace("login.html");
+    } else if (SITE_CLOSED) {
+      // script.js checks this attribute so it does not show the page again
+      root.setAttribute("data-closing-redirect", "1");
+      root.style.visibility = "hidden";
+      location.replace(CLOSED_PAGE);
     } else if (root.getAttribute("data-page") === "closing") {
       try {
         sessionStorage.setItem(CLOSING_SEEN_KEY, "1");
