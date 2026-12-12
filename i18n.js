@@ -147,7 +147,9 @@
 
     /* under-development.html */
     under_development_acp_studio: `قيد التطوير · ACP-Studio`,
-    the_site_is_still_being: `الموقع لا يزال قيد الإنشاء. سيكون متاحاً في <time datetime="2027-01-01T00:00:00+04:00"><strong>1 يناير 2027 الساعة 12:00 صباحاً</strong></time> بتوقيت الإمارات (GMT+4).`,
+    site_updating: `قيد التحديث`,
+    site_updating_acp_studio: `قيد التحديث · ACP-Studio`,
+    the_site_is_still_being: `الموقع قيد التحديث. سيكون متاحاً في <time datetime="2027-01-01T00:00:00+04:00"><strong>1 يناير 2027 الساعة 12:00 صباحاً</strong></time> بتوقيت الإمارات (GMT+4).`,
     days: `أيام`,
     hours: `ساعات`,
     minutes: `دقائق`,

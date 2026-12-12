@@ -1799,8 +1799,3 @@ html body:is(.legal-page, .dev-page) .dynamic-island:is(.is-lang-open, :focus-vi
     visibility 0s,
     background-color var(--island-fast) var(--island-smooth);
 }
-
-/* the under-development label is longer, so give the open island more room */
-html body.dev-page .dynamic-island:is(.is-lang-open, :focus-visible, :has(:focus-visible)) {
-  width: 250px;
-}
