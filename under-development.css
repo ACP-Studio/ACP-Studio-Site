@@ -20,33 +20,79 @@
 .countdown {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 0.75rem;
+  gap: 0.8rem;
 }
 
+/* Glass tiles: same recipe as the other cards on the site (rounded corners,
+   soft fill, thin light border and rim), so they match the green theme. */
 .count-unit {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.35rem;
-  padding: 1.1rem 0.25rem 0.9rem;
+  gap: 0.5rem;
+  padding: 1.25rem 0.25rem 1rem;
   border: 1px solid var(--border-glass);
-  border-radius: var(--radius);
-  background: rgba(244, 234, 216, 0.07);
-  box-shadow: inset 0 1px 0 rgba(244, 234, 216, 0.22);
+  border-radius: 24px;
+  background: var(--card-fill);
+  box-shadow: var(--rim);
+  overflow: hidden;
+  transition:
+    background-color var(--t-normal) var(--ease),
+    border-color var(--t-normal) var(--ease);
+}
+
+/* soft light along the top edge */
+.count-unit::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 55%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
+.count-unit:hover {
+  background: var(--card-fill-hover);
+  border-color: var(--border-strong);
 }
 
 .count-num {
+  position: relative;
   font-family: var(--font-body);
-  font-size: clamp(1.5rem, 7vw, 2.4rem);
+  font-size: clamp(1.7rem, 8vw, 2.7rem);
   font-weight: 700;
   line-height: 1;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
 }
 
+/* the seconds tile uses the accent colour and pops a little on every tick */
+.count-unit:last-child .count-num {
+  color: var(--clay);
+}
+
+.count-num.tick {
+  animation: count-tick 380ms var(--ease-spring-strong);
+}
+
+@keyframes count-tick {
+  from {
+    transform: translateY(-6px) scale(0.92);
+    opacity: 0.55;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
 .count-label {
-  font-size: 0.75rem;
+  position: relative;
+  font-size: 0.72rem;
   font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--text-tertiary);
 }
 
@@ -67,5 +113,19 @@
   }
   .countdown {
     gap: 0.5rem;
+  }
+  .count-unit {
+    border-radius: 20px;
+    padding: 1rem 0.15rem 0.85rem;
+  }
+  .count-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .count-num.tick {
+    animation: none;
   }
 }

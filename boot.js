@@ -69,9 +69,13 @@
   // normally (that is not a refresh), so there is no loop.
   var CLOSING_SEEN_KEY = "acpClosingSeen";
 
-  // Site closed: after login, every members page sends the visitor to
-  // under-development.html. Set to false to open the site again.
-  var SITE_CLOSED = true;
+  // Opening time: 1 January 2027, 00:00 UAE time (GMT+4) = 31 Dec 2026, 20:00 UTC.
+  // This is the only place to change it (under-development.js reads it from here).
+  // Until this moment, every members page sends a logged-in visitor to
+  // under-development.html. After it, the site opens by itself.
+  var LAUNCH_AT = Date.UTC(2026, 11, 31, 20, 0, 0);
+  window.ACP_LAUNCH_AT = LAUNCH_AT;
+  var SITE_CLOSED = Date.now() < LAUNCH_AT;
   var CLOSED_PAGE = "under-development.html";
   var SHOW_CLOSING_NOTICE = true;
 

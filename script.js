@@ -39,6 +39,9 @@ const t = (key, vars) => (i18n ? i18n.t(key, vars) : key);
 const isPublicPage = document.documentElement.dataset.access === "public";
 const isLoginPage = document.body.classList.contains("login-page");
 const isSoonPage = document.body.classList.contains("soon-page");
+// Privacy / Terms / Cookies: the island never opens its menu here. It only
+// shows the language (globe) button inside it while you hover it.
+const isLegalPage = document.body.classList.contains("legal-page");
 const needsLogin = REQUIRE_LOGIN && !isPublicPage;
 
 if (!auth.get()) auth.clear();
@@ -79,7 +82,7 @@ function canUseIsland() {
 }
 
 function setExpanded(next) {
-  if (next && !canUseIsland()) return;
+  if (next && (!canUseIsland() || isLegalPage)) return;
   if (next === isExpanded) return;
   isExpanded = next;
   dynamicIsland.classList.toggle("expanded", isExpanded);
@@ -111,6 +114,29 @@ function openIsland() {
 function closeIslandSoon() {
   clearTimeout(collapseTimer);
   collapseTimer = setTimeout(() => setExpanded(false), 350);
+}
+
+// Legal pages: hover (mouse) or tap (touch) shows the globe button inside the island
+if (isLegalPage) {
+  let langTimer;
+  const showLang = (on) => {
+    clearTimeout(langTimer);
+    dynamicIsland.classList.toggle("is-lang-open", on);
+  };
+  if (canHover) {
+    dynamicIsland.addEventListener("pointerenter", () => showLang(true));
+    dynamicIsland.addEventListener("pointerleave", () => {
+      langTimer = setTimeout(() => showLang(false), 350);
+    });
+  } else {
+    dynamicIsland.addEventListener("click", (e) => {
+      if (e.target.closest(".lang-toggle")) return;
+      showLang(!dynamicIsland.classList.contains("is-lang-open"));
+    });
+    document.addEventListener("click", (e) => {
+      if (!dynamicIsland.contains(e.target)) showLang(false);
+    });
+  }
 }
 
 if (canHover) {

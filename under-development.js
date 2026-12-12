@@ -4,13 +4,8 @@
 (function () {
   "use strict";
 
-  // 18 Nov 2026, 18:00 in Dubai (GMT+4) = 14:00 UTC. Same value as in boot.js.
-  var LAUNCH_AT = window.ACP_LAUNCH_AT || Date.UTC(2026, 10, 19, 10, 0, 0);
-
-  // While the site is closed, reaching the opening time must not send the
-  // visitor to index.html (that page would send them straight back here).
-  // Keep this in step with SITE_CLOSED in boot.js.
-  var SITE_CLOSED = true;
+  // 1 Jan 2027, 00:00 in Dubai (GMT+4) = 31 Dec 2026, 20:00 UTC. Same value as in boot.js.
+  var LAUNCH_AT = window.ACP_LAUNCH_AT || Date.UTC(2026, 11, 31, 20, 0, 0);
 
   var els = {
     d: document.getElementById("cdDays"),
@@ -23,21 +18,28 @@
     return n < 10 ? "0" + n : String(n);
   }
 
+  // Writes the number and replays the small pop animation when it changes
+  function setNum(el, text) {
+    if (el.textContent === text) return;
+    var first = /^-+$/.test(el.textContent);
+    el.textContent = text;
+    if (first) return;
+    el.classList.remove("tick");
+    void el.offsetWidth;
+    el.classList.add("tick");
+  }
+
   function tick() {
     var left = LAUNCH_AT - Date.now();
     if (left <= 0) {
-      if (!SITE_CLOSED) {
-        location.replace("index.html");
-      } else {
-        els.d.textContent = els.h.textContent = els.m.textContent = els.s.textContent = "00";
-      }
+      location.replace("index.html");
       return false;
     }
     var total = Math.floor(left / 1000);
-    els.d.textContent = pad(Math.floor(total / 86400));
-    els.h.textContent = pad(Math.floor((total % 86400) / 3600));
-    els.m.textContent = pad(Math.floor((total % 3600) / 60));
-    els.s.textContent = pad(total % 60);
+    setNum(els.d, pad(Math.floor(total / 86400)));
+    setNum(els.h, pad(Math.floor((total % 86400) / 3600)));
+    setNum(els.m, pad(Math.floor((total % 3600) / 60)));
+    setNum(els.s, pad(total % 60));
     return true;
   }
 

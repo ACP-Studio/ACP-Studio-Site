@@ -1751,3 +1751,51 @@ html[dir="rtl"] .footer-links a:hover {
 html[dir="rtl"] .captcha-box {
   direction: ltr;
 }
+
+/* ---------- Privacy / Terms / Cookies: the island does not open ----------
+   It stays small and shows the page name. Hovering it (or tapping it on a
+   phone, or tabbing to it) makes it a little wider and shows the globe
+   button inside it. The menu never opens here. These rules also replace the
+   "logged out" look, so the page name is visible in both cases. */
+html body.legal-page .dynamic-island {
+  cursor: default;
+  width: 150px;
+}
+
+html body.legal-page .dynamic-island .island-status {
+  visibility: visible;
+  padding-inline: 0;
+  transition: padding 800ms var(--island-smooth);
+}
+
+html body.legal-page .dynamic-island .island-nav {
+  display: none;
+}
+
+html body.legal-page .dynamic-island .lang-toggle {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 250ms var(--island-smooth),
+    visibility 0s linear 650ms,
+    background-color var(--island-fast) var(--island-smooth);
+}
+
+html body.legal-page .dynamic-island:is(.is-lang-open, :focus-visible, :has(:focus-visible)) {
+  width: 220px;
+}
+
+html body.legal-page .dynamic-island:is(.is-lang-open, :focus-visible, :has(:focus-visible)) .island-status {
+  padding-inline: 48px;
+}
+
+html body.legal-page .dynamic-island:is(.is-lang-open, :focus-visible, :has(:focus-visible)) .lang-toggle {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 400ms var(--island-smooth) 200ms,
+    visibility 0s,
+    background-color var(--island-fast) var(--island-smooth);
+}
