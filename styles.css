@@ -1885,3 +1885,17 @@ html body:is(.legal-page, .dev-page) .dynamic-island:is(.is-lang-open, :focus-vi
     svFade 600ms var(--sv-ease) backwards,
     svRise 800ms var(--sv-ease) backwards;
 }
+
+/* ---------- Single-card pages (privacy, terms, cookies, updating, login) ----------
+   The legal cards are very tall, so live blur is expensive on every screen size.
+   Use the pre-blurred background there instead. */
+body:is(.legal-page, .dev-page, .login-page, .soon-page)::before {
+  background-image:
+    url("bg-blur.webp"),
+    linear-gradient(180deg, #121c1a 0%, #2a3631 55%, #36432e 100%);
+}
+
+.login-card {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
