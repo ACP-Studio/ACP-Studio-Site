@@ -1826,3 +1826,62 @@ html body:is(.legal-page, .dev-page) .dynamic-island:is(.is-lang-open, :focus-vi
     will-change: transform;
   }
 }
+
+/* ---------- Opening animations, with the values from SafeVault ----------
+   Qt OutCubic = cubic-bezier(0.215, 0.61, 0.355, 1). Only opacity and
+   transform move, so this stays smooth. */
+:root {
+  --sv-ease: cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+@keyframes svEnter {
+  from {
+    opacity: 0;
+    transform: translate(var(--sv-x, 0px), var(--sv-y, 70px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* main panes: 700ms, 110ms apart */
+.fade-in-up.visible {
+  animation: svEnter 700ms var(--sv-ease) backwards;
+}
+.fade-in-up.visible:nth-child(2) { animation-delay: 110ms; }
+.fade-in-up.visible:nth-child(3) { animation-delay: 220ms; }
+.fade-in-up.visible:nth-child(4) { animation-delay: 330ms; }
+.fade-in-up.visible:nth-child(5) { animation-delay: 440ms; }
+.fade-in-up.visible:nth-child(6) { animation-delay: 550ms; }
+
+/* side panes come in from 80px left and right (wide screens only) */
+@media (min-width: 1025px) {
+  .intro-content .fade-in-up,
+  .projects-grid .fade-in-up:nth-child(3n + 1),
+  .studio-featured:first-child {
+    --sv-x: -80px;
+    --sv-y: 0px;
+  }
+  .visual-card.fade-in-up,
+  .projects-grid .fade-in-up:nth-child(3n),
+  .studio-side .fade-in-up {
+    --sv-x: 80px;
+    --sv-y: 0px;
+  }
+}
+
+/* login card: fades in over 600ms while rising 56px over 800ms */
+@keyframes svFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes svRise {
+  from { transform: translateY(56px); }
+  to { transform: none; }
+}
+.login-card.fade-in-up.visible {
+  animation:
+    svFade 600ms var(--sv-ease) backwards,
+    svRise 800ms var(--sv-ease) backwards;
+}
