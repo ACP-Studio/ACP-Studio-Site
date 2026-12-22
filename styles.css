@@ -1799,3 +1799,30 @@ html body:is(.legal-page, .dev-page) .dynamic-island:is(.is-lang-open, :focus-vi
     visibility 0s,
     background-color var(--island-fast) var(--island-smooth);
 }
+
+/* ---------- Big screens: speed ----------
+   backdrop-filter re-blurs every pixel behind a panel each time something there
+   moves, and the background never stops drifting. So on wide screens the
+   background is blurred in advance and the large panels skip the live blur.
+   All animations stay. */
+@media (min-width: 1025px) {
+  body::before {
+    background-image:
+      url("bg-blur.webp"),
+      linear-gradient(180deg, #121c1a 0%, #2a3631 55%, #36432e 100%);
+  }
+
+  .intro-section,
+  .projects-section > .container,
+  .studio-section > .container,
+  footer > .container {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  /* these move forever, so give each its own GPU layer */
+  .intro-visual,
+  .intro-content::before {
+    will-change: transform;
+  }
+}
