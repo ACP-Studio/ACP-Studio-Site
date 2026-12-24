@@ -6,6 +6,10 @@
   var CLOCK_SKEW_MS = 5 * 60 * 1000;
   var root = document.documentElement;
 
+  // Login switch. true = visitors must log in. false = anyone can browse.
+  var REQUIRE_LOGIN = true;
+  window.ACP_REQUIRE_LOGIN = REQUIRE_LOGIN;
+
   root.classList.add("js");
 
   // Language: set it before the page paints so there is no flash of the wrong
@@ -55,7 +59,7 @@
   window.acpReadUser = readUser;
 
   // Lets the CSS show the logged-out island (only the language button) from the first paint
-  root.setAttribute("data-auth", readUser() ? "in" : "out");
+  root.setAttribute("data-auth", !REQUIRE_LOGIN || readUser() ? "in" : "out");
 
   // false: show the page immediately when a saved login exists and check it
   //        with the server in the background (script.js sends you to
@@ -63,64 +67,24 @@
   // true:  keep the page blank until the server has answered (old behaviour).
   var VERIFY_BEFORE_SHOW = false;
 
-  // Closing notice, on the main page (index.html) only. A logged-in user sees
-  // closing.html when they refresh the page, and also the first time they open
-  // the site in a new tab or window. "Take a look" on closing.html opens the site
-  // normally (that is not a refresh), so there is no loop.
-  var CLOSING_SEEN_KEY = "acpClosingSeen";
-
-  // Opening time: 1 January 2027, 00:00 UAE time (GMT+4) = 31 Dec 2026, 20:00 UTC.
+  // Opening time: 25 December 2026, 01:00 UAE time (GMT+4) = 24 Dec 2026, 21:00 UTC.
   // This is the only place to change it (under-development.js reads it from here).
   // Until this moment, every members page sends a logged-in visitor to
   // under-development.html. After it, the site opens by itself.
-  var LAUNCH_AT = Date.UTC(2026, 11, 31, 20, 0, 0);
+  var LAUNCH_AT = Date.UTC(2026, 11, 24, 21, 0, 0);
   window.ACP_LAUNCH_AT = LAUNCH_AT;
   var SITE_CLOSED = Date.now() < LAUNCH_AT;
   var CLOSED_PAGE = "under-development.html";
-  var SHOW_CLOSING_NOTICE = true;
-
-  function sessionWorks() {
-    try {
-      sessionStorage.setItem(CLOSING_SEEN_KEY + "_test", "1");
-      sessionStorage.removeItem(CLOSING_SEEN_KEY + "_test");
-      return true;
-    } catch (e) {
-      return false;
-    }
-  }
-
-  function isReload() {
-    try {
-      var nav = performance.getEntriesByType("navigation")[0];
-      if (nav) return nav.type === "reload";
-      return !!(performance.navigation && performance.navigation.type === 1);
-    } catch (e) {
-      return false;
-    }
-  }
 
   if (root.getAttribute("data-access") === "members") {
-    if (!readUser()) {
+    if (REQUIRE_LOGIN && !readUser()) {
       root.style.visibility = "hidden";
       location.replace("login.html");
     } else if (SITE_CLOSED) {
       // script.js checks this attribute so it does not show the page again
-      root.setAttribute("data-closing-redirect", "1");
+      root.setAttribute("data-redirecting", "1");
       root.style.visibility = "hidden";
       location.replace(CLOSED_PAGE);
-    } else if (root.getAttribute("data-page") === "closing") {
-      try {
-        sessionStorage.setItem(CLOSING_SEEN_KEY, "1");
-      } catch (e) {
-      }
-    } else if (
-      SHOW_CLOSING_NOTICE &&
-      root.getAttribute("data-page") === "home" &&
-      (isReload() || (sessionWorks() && !sessionStorage.getItem(CLOSING_SEEN_KEY)))
-    ) {
-      root.setAttribute("data-closing-redirect", "1");
-      root.style.visibility = "hidden";
-      location.replace("closing.html");
     } else if (VERIFY_BEFORE_SHOW) {
       root.style.visibility = "hidden";
       setTimeout(function () {

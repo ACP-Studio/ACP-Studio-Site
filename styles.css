@@ -197,17 +197,6 @@ body::after {
     background-color 600ms var(--island-smooth);
 }
 
-/* Logged out: the island stays open and shows only the language button.
-   html[data-auth="out"] is set by boot.js so this is right from the first paint. */
-:is(.dynamic-island.is-locked, html[data-auth="out"] .dynamic-island) {
-  cursor: default;
-  width: 112px;
-}
-
-:is(.dynamic-island.is-locked, html[data-auth="out"] .dynamic-island) .island-status {
-  visibility: hidden;
-}
-
 .dynamic-island.expanded {
   width: min(calc(100vw - 2rem), 320px);
   padding: 0 10px;
@@ -269,7 +258,7 @@ body::after {
   transition: opacity 400ms var(--island-smooth) 150ms;
 }
 
-:is(.dynamic-island.is-locked, html[data-auth="out"] .dynamic-island) .island-nav {
+.island-nav {
   display: none;
 }
 
@@ -317,8 +306,7 @@ body::after {
   opacity: 1;
 }
 
-.island-nav a:last-child {
-  grid-column: 1 / -1;
+.island-nav #authLink {
   margin-bottom: 10px;
   border: 1px solid var(--border-strong);
 }
@@ -344,64 +332,6 @@ body::after {
 .island-nav a.is-logout:focus-visible {
   color: var(--on-ivory);
   background: var(--clay);
-}
-
-/* Language button (globe). Visible when the island is open, and always when logged out. */
-.lang-toggle {
-  position: absolute;
-  top: 7px;
-  right: 9px;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  padding: 0;
-  border: 1px solid var(--border-strong);
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--text-primary);
-  font-size: 1.15rem;
-  line-height: 1;
-  cursor: pointer;
-  touch-action: manipulation;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition:
-    opacity 250ms var(--island-smooth),
-    visibility 0s linear 650ms,
-    background-color var(--island-fast) var(--island-smooth);
-}
-
-.lang-toggle span {
-  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-}
-
-.dynamic-island.expanded .lang-toggle {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transition:
-    opacity 400ms var(--island-smooth) 200ms,
-    visibility 0s,
-    background-color var(--island-fast) var(--island-smooth);
-}
-
-:is(.dynamic-island.is-locked, html[data-auth="out"] .dynamic-island) .lang-toggle {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transition: background-color var(--island-fast) var(--island-smooth);
-}
-
-.lang-toggle:hover,
-.lang-toggle:focus-visible {
-  background: var(--ivory);
-}
-
-.lang-toggle:focus-visible {
-  outline-offset: -3px;
 }
 
 .intro-section::after,
@@ -1752,52 +1682,96 @@ html[dir="rtl"] .captcha-box {
   direction: ltr;
 }
 
-/* ---------- Privacy / Terms / Cookies / Under development: the island does not open ----------
-   It stays small and shows the page name. Hovering it (or tapping it on a
-   phone, or tabbing to it) makes it a little wider and shows the globe
-   button inside it. The menu never opens here. These rules also replace the
-   "logged out" look, so the page name is visible in both cases. */
-html body:is(.legal-page, .dev-page) .dynamic-island {
+/* ---------- Language button ---------- */
+.lang-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  font: 500 0.9rem/1 var(--font-body);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.lang-toggle svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.lang-toggle:hover,
+.lang-toggle:focus-visible {
+  background: var(--ivory);
+  color: var(--on-ivory);
+}
+
+/* in the menu: next to Log in / Log out */
+.island-nav .lang-toggle {
+  margin-bottom: 10px;
+}
+
+/* Logged out, on every page: only the language icon is left */
+html[data-auth="out"] body .dynamic-island {
+  width: 54px;
+  padding: 0;
+  grid-template-rows: 52px;
   cursor: default;
-  width: 150px;
 }
 
-html body:is(.legal-page, .dev-page) .dynamic-island .island-status {
-  visibility: visible;
-  padding-inline: 0;
-  transition: padding 800ms var(--island-smooth);
-}
-
-html body:is(.legal-page, .dev-page) .dynamic-island .island-nav {
+html[data-auth="out"] body .dynamic-island::before,
+html[data-auth="out"] body .island-status,
+html[data-auth="out"] body .island-nav a,
+html[data-auth="out"] body .lang-toggle-label {
   display: none;
 }
 
-html body:is(.legal-page, .dev-page) .dynamic-island .lang-toggle {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition:
-    opacity 250ms var(--island-smooth),
-    visibility 0s linear 650ms,
-    background-color var(--island-fast) var(--island-smooth);
-}
-
-html body:is(.legal-page, .dev-page) .dynamic-island:is(.is-lang-open, :focus-visible, :has(:focus-visible)) {
-  width: 220px;
-}
-
-html body:is(.legal-page, .dev-page) .dynamic-island:is(.is-lang-open, :focus-visible, :has(:focus-visible)) .island-status {
-  padding-inline: 48px;
-}
-
-html body:is(.legal-page, .dev-page) .dynamic-island:is(.is-lang-open, :focus-visible, :has(:focus-visible)) .lang-toggle {
+html[data-auth="out"] body .island-nav {
+  display: grid;
+  grid-template-columns: 1fr;
+  place-items: center;
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition:
-    opacity 400ms var(--island-smooth) 200ms,
-    visibility 0s,
-    background-color var(--island-fast) var(--island-smooth);
+}
+
+html[data-auth="out"] body .dynamic-island .lang-toggle {
+  position: static;
+  place-self: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Countdown page (it has no menu): the icon shows on hover, tap or Tab */
+.dev-page .dynamic-island > .lang-toggle {
+  position: absolute;
+  top: 7px;
+  inset-inline-end: 9px;
+  width: 38px;
+  height: 38px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dev-page .dynamic-island.is-locked {
+  width: 190px;
+}
+
+.dev-page .dynamic-island:is(.is-lang-open, :has(:focus-visible)) > .lang-toggle {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.dev-page .dynamic-island > .lang-toggle .lang-toggle-label {
+  display: none;
 }
 
 /* ---------- Big screens: speed ----------
@@ -1898,4 +1872,11 @@ body:is(.legal-page, .dev-page, .login-page, .soon-page)::before {
 .login-card {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
+}
+
+.project-lang {
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
 }

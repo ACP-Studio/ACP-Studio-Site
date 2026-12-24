@@ -4,8 +4,8 @@
 (function () {
   "use strict";
 
-  // 1 Jan 2027, 00:00 in Dubai (GMT+4) = 31 Dec 2026, 20:00 UTC. Same value as in boot.js.
-  var LAUNCH_AT = window.ACP_LAUNCH_AT || Date.UTC(2026, 11, 31, 20, 0, 0);
+  // 25 Dec 2026, 01:00 in Dubai (GMT+4) = 24 Dec 2026, 21:00 UTC. Same value as in boot.js.
+  var LAUNCH_AT = window.ACP_LAUNCH_AT || Date.UTC(2026, 11, 24, 21, 0, 0);
 
   var els = {
     d: document.getElementById("cdDays"),

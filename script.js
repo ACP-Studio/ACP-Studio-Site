@@ -1,4 +1,4 @@
-const REQUIRE_LOGIN = true;
+const REQUIRE_LOGIN = window.ACP_REQUIRE_LOGIN !== false; // set in boot.js
 const STORAGE_KEY = window.ACP_STORAGE_KEY || "acpStudioUser";
 
 const prefersReducedMotion = window.matchMedia(
@@ -39,9 +39,6 @@ const t = (key, vars) => (i18n ? i18n.t(key, vars) : key);
 const isPublicPage = document.documentElement.dataset.access === "public";
 const isLoginPage = document.body.classList.contains("login-page");
 const isSoonPage = document.body.classList.contains("soon-page");
-// Privacy / Terms / Cookies: the island never opens its menu here. It only
-// shows the language (globe) button inside it while you hover it.
-const isLegalPage = document.body.classList.contains("legal-page");
 const needsLogin = REQUIRE_LOGIN && !isPublicPage;
 
 if (!auth.get()) auth.clear();
@@ -82,7 +79,7 @@ function canUseIsland() {
 }
 
 function setExpanded(next) {
-  if (next && (!canUseIsland() || isLegalPage)) return;
+  if (next && (!canUseIsland())) return;
   if (next === isExpanded) return;
   isExpanded = next;
   dynamicIsland.classList.toggle("expanded", isExpanded);
@@ -114,29 +111,6 @@ function openIsland() {
 function closeIslandSoon() {
   clearTimeout(collapseTimer);
   collapseTimer = setTimeout(() => setExpanded(false), 350);
-}
-
-// Legal pages: hover (mouse) or tap (touch) shows the globe button inside the island
-if (isLegalPage) {
-  let langTimer;
-  const showLang = (on) => {
-    clearTimeout(langTimer);
-    dynamicIsland.classList.toggle("is-lang-open", on);
-  };
-  if (canHover) {
-    dynamicIsland.addEventListener("pointerenter", () => showLang(true));
-    dynamicIsland.addEventListener("pointerleave", () => {
-      langTimer = setTimeout(() => showLang(false), 350);
-    });
-  } else {
-    dynamicIsland.addEventListener("click", (e) => {
-      if (e.target.closest(".lang-toggle")) return;
-      showLang(!dynamicIsland.classList.contains("is-lang-open"));
-    });
-    document.addEventListener("click", (e) => {
-      if (!dynamicIsland.contains(e.target)) showLang(false);
-    });
-  }
 }
 
 if (canHover) {
@@ -505,22 +479,22 @@ async function verifySession() {
     const r = await authFetch("token?grant_type=refresh_token", {
       body: { refresh_token: user.refreshToken },
     });
-    if (r.status === 0) return "offline";
+    if (r.status === 0 || r.status === 429 || r.status >= 500) return "offline";
     if (!(r.ok && r.data && r.data.access_token)) return false;
     const next = sessionFromResponse(r.data, user.email, user.signedInAt);
     auth.set(next);
     token = next.accessToken;
   }
   const me = await authFetch("user", { method: "GET", token });
-  if (me.status === 0) return "offline";
+  if (me.status === 0 || me.status === 429 || me.status >= 500) return "offline";
   return me.ok;
 }
 
 if (needsLogin && auth.get()) {
   verifySession().then((state) => {
     if (state === true) {
-      // boot.js is sending this visit to closing.html: keep the page hidden
-      if (document.documentElement.hasAttribute("data-closing-redirect")) return;
+      // boot.js is sending this visit to another page: keep the page hidden
+      if (document.documentElement.hasAttribute("data-redirecting")) return;
       document.documentElement.style.visibility = "";
       return;
     }
@@ -786,7 +760,8 @@ if (loginForm) {
     loginCard.classList.add("is-success");
     renderAuthLink();
     setTimeout(() => {
-      window.location.href = "under-development.html";
+      window.location.href =
+        Date.now() < window.ACP_LAUNCH_AT ? "under-development.html" : "index.html";
     }, prefersReducedMotion ? 0 : 700);
   });
 }

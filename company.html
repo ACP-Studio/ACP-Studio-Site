@@ -9,6 +9,8 @@
     <link rel="preconnect" href="https://ppvncqbwfkubqmuehsfl.supabase.co" crossorigin />
     <script src="boot.js"></script>
     <link rel="icon" type="image/png" href="Assests/logo.png" />
+    <link rel="preload" href="fonts/cascadia-code-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="company.css" />
     <title data-i18n="company_acp_studio">Company · ACP-Studio</title>
@@ -21,7 +23,7 @@
       </div>
       <div class="island-nav" id="islandNav">
         <a href="index.html#home" data-i18n="home">Home</a>
-        <a href="index.html#projects" data-i18n="c_projects">C++ Projects</a>
+        <a href="index.html#projects" data-i18n="c_projects">Projects</a>
         <a href="index.html#studio" data-i18n="youtube_studio">YouTube Studio</a>
         <a href="index.html#contact" data-i18n="contact">Contact</a>
         <a href="login.html" id="authLink">Log in</a>
@@ -43,19 +45,14 @@
           <div class="card-grid facts-grid">
             <div class="co-card info-card wide-card fade-in-up">
               <div class="project-tag" data-i18n="description">Description</div>
-              <h3 data-i18n="about_the_company">About the company</h3>
-              <p data-i18n="acp_studio_is_an_independent">
-                ACP-Studio is an independent software development studio focused on building creative, high-quality projects and sharing knowledge through YouTube.
-                We believe in clean code, innovative ideas, and understanding how things work under the hood. Starting with C++, we're expanding into technologies like Flutter, Dart, and Python, 
-                continuously developing our skills and creating more advanced projects.
-                Our mission is simple: "Build. Learn. Create." And make programming easier to understand for everyone.
-              </p>
+              <h3 data-i18n="about_the_company">Who is ACP-Studio?</h3>
+              <p data-i18n="acp_studio_is_an_independent">ACP-Studio is an app production studio. We design, build and publish apps, and we simplify complex programming concepts for the Arab community through high-quality visual content. Every app we make starts as an idea on paper and ends as a finished product people can install and use. We share and explain the journey along the way.</p>
             </div>
 
             <div class="co-card info-card fade-in-up">
               <div class="project-tag" data-i18n="base">Base</div>
-              <h3 data-i18n="dubai_uae">Dubai , UAE</h3>
-              <p data-i18n="acp_studio_is_based_in">ACP-Studio is based in Dubai, UAE, with a remote team working across different countries. 
+              <h3 data-i18n="dubai_uae">Cairo, Egypt</h3>
+              <p data-i18n="acp_studio_is_based_in">ACP-Studio is based in Cairo, Egypt, with a remote team working across different countries. 
                 Egypt serves as our primary operational base, 
                 bringing together talent and creativity to develop software projects and educational content.</p>
             </div>
@@ -64,17 +61,64 @@
               <div class="project-tag" data-i18n="founded">Founded</div>
               <h3>2024</h3>
               <p data-i18n="founded_in_march_2024_by"> 
-              Founded in March 2024 by Zeyad Adel, 
-              ACP-Studio spent its early years building knowledge and refining its approach
-              Now, we're ready to share what we've learned and bring our vision to life..</p>
+              ACP-Studio was founded in March 2024 and spent its early years building knowledge and refining its approach.
+              Now, we're ready to share what we've learned and bring our vision to life.</p>
             </div>
 
             <div class="co-card info-card fade-in-up">
               <div class="project-tag" data-i18n="field">Field</div>
               <h3 data-i18n="industry_or_main_work">Industry or main work</h3>
-              <p data-i18n="software_development_programming_educati">Software Development & Programming Education
-                  Building software projects, exploring programming languages, developing applications,
-                  and creating educational content through practical tutorials and YouTube videos.</p>
+              <p data-i18n="software_development_programming_educati">App production and programming education: designing, building and publishing apps, and teaching through YouTube and Instagram.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="what" class="projects-section">
+        <div class="container">
+          <span class="glass" aria-hidden="true"></span>
+          <div class="section-header">
+            <h2 class="section-title fade-in-up" data-i18n="what_we_do">What We Do</h2>
+          </div>
+          <div class="card-grid">
+            <div class="co-card info-card fade-in-up">
+              <h3 data-i18n="core_title">Python at the Core</h3>
+              <p data-i18n="core_text">We write clean, object-oriented Python with a strong focus on validation. Our goal is to build bulletproof apps and systems that don’t fail under pressure. Python lets us move fast without giving up structure.</p>
+            </div>
+            <div class="co-card info-card fade-in-up">
+              <h3 data-i18n="content_title">Content Creation</h3>
+              <p data-i18n="content_text">Through ACP-Studio on YouTube and Instagram, we turn code into clear visual lessons. We don’t only show what works. We explain why it works, so beginners can learn the right way from day one.</p>
+            </div>
+            <div class="co-card info-card fade-in-up">
+              <h3 data-i18n="people_first_title">Built for Real People</h3>
+              <p data-i18n="people_first_text">We design apps to be simple, fast and reliable, with real users in mind, not only developers. A great app should feel easy to use, even when the code behind it is complex.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="protocol" class="projects-section">
+        <div class="container">
+          <span class="glass" aria-hidden="true"></span>
+          <div class="section-header">
+            <h2 class="section-title fade-in-up" data-i18n="acp_protocol">The ACP Protocol</h2>
+          </div>
+          <div class="card-grid">
+            <div class="co-card info-card fade-in-up">
+              <h3 data-i18n="planning_title">Planning Is Key</h3>
+              <p data-i18n="planning_text">We don’t code by luck. Before we open the editor, we define what the app should do, how its parts connect and what could go wrong. A clear plan means cleaner code, fewer surprises and apps that are easy to grow.</p>
+            </div>
+            <div class="co-card info-card fade-in-up">
+              <h3 data-i18n="validation_title">Validation First</h3>
+              <p data-i18n="validation_text">Every input is checked, every edge case is handled and every error is caught with a clear message. An app should never crash because of something a user typed or tapped.</p>
+            </div>
+            <div class="co-card info-card fade-in-up">
+              <h3 data-i18n="quality_title">Quality Above All</h3>
+              <p data-i18n="quality_text">From the first line of code to the final release, we polish every detail: interface, icons, animations, performance and presentation. If it isn’t good enough to be proud of, it isn’t ready to publish.</p>
+            </div>
+            <div class="co-card info-card fade-in-up">
+              <h3 data-i18n="improving_title">Always Improving</h3>
+              <p data-i18n="improving_text">An app is never really finished. We listen to feedback, fix issues quickly and release updates so each version is better than the last.</p>
             </div>
           </div>
         </div>
@@ -86,7 +130,7 @@
           <div class="section-header">
             <h2 class="section-title fade-in-up" data-i18n="team">Team</h2>
             <p class="section-subtitle fade-in-up" data-i18n="one_vision_different_countries_one">
-              One vision-Different countries-One team
+              Teamwork makes the dream work
             </p>
           </div>
 
@@ -123,35 +167,14 @@
               <ul class="member-details">
                 <li>
                   <svg class="icon" aria-hidden="true"><use href="icons.svg#briefcase"></use></svg>
-                  <span data-i18n="marketing_manger">Marketing Manger</span>
+                  <span data-i18n="marketing_manger">Figma Designer</span>
                 </li>
                 <li>
                   <svg class="icon" aria-hidden="true"><use href="icons.svg#location"></use></svg>
-                  <span data-i18n="indonesia">Indonesia</span>
+                  <span data-i18n="indonesia">Turkey</span>
                 </li>
               </ul>
-              <p class="member-bio" data-i18n="managing_acp_studio_s_social">Managing ACP-Studio's social media platforms, online presence</p>
-            </article>
-
-            <article class="co-card member-card fade-in-up">
-              <div class="member-avatar">
-                <svg class="icon" aria-hidden="true"><use href="icons.svg#user"></use></svg>
-              </div>
-              <h3>
-                <svg class="icon" aria-hidden="true"><use href="icons.svg#user"></use></svg>
-                LUIZ VERTROUWD
-              </h3>
-              <ul class="member-details">
-                <li>
-                  <svg class="icon" aria-hidden="true"><use href="icons.svg#briefcase"></use></svg>
-                  <span data-i18n="editor">Editor</span>
-                </li>
-                <li>
-                  <svg class="icon" aria-hidden="true"><use href="icons.svg#location"></use></svg>
-                  <span data-i18n="united_kingdom">United Kingdom</span>
-                </li>
-              </ul>
-              <p class="member-bio" data-i18n="responsible_for_video_editing_and">Responsible for video editing and shaping ACP-Studio's content</p>
+              <p class="member-bio" data-i18n="managing_acp_studio_s_social">Leading the design of ACP-Studio's projects</p>
             </article>
           </div>
         </div>
@@ -164,7 +187,7 @@
         <div class="footer-content">
           <div class="footer-brand">
             <div class="footer-name">
-              <h5>ACP-Studios</h5>
+              <h5>ACP-Studio</h5>
             </div>
             <h3 data-i18n-html="building_great_code_takes_time">
               " Building great code takes time...
@@ -181,14 +204,14 @@
           <div class="footer-links">
             <h4 data-i18n="connect">Connect</h4>
             <a href="https://github.com/ACP-Studio/ACP-Studio" data-i18n="github">Github</a>
-            <a href="mailto:za8398866@gmail.com" data-i18n="email">Email</a>
+            <a href="mailto:acpstudiosmail@gmail.com" data-i18n="email">Email</a>
             <a href="https://www.instagram.com/acp__studio" data-i18n="instagram">Instagram</a>
           </div>
         </div>
         <div class="footer-divider"></div>
         <div class="footer-bottom">
-          <p data-i18n="2026_zeyad_adel_architected_with">
-            &copy; 2026 Zeyad Adel. Architected with pure intelligence | "All
+          <p data-i18n="2026_acp_studio_architected_with">
+            &copy; 2026 ACP-Studio. Architected with pure intelligence | "All
             Rights Reserved".
           </p>
           <div class="social-links">

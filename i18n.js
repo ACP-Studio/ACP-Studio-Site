@@ -25,9 +25,26 @@
   /* Arabic for the text that is written in the HTML                     */
   /* ------------------------------------------------------------------ */
   var AR = {
+    improving_text: `لا يكتمل التطبيق أبداً. نستمع إلى الملاحظات ونصلح المشكلات بسرعة ونصدر تحديثات تجعل كل إصدار أفضل من سابقه.`,
+    improving_title: `تحسين مستمر`,
+    quality_text: `من أول سطر حتى الإصدار النهائي نصقل كل التفاصيل: الواجهة والأيقونات والحركات والأداء وطريقة العرض. ما لا نفخر به ليس جاهزاً للنشر.`,
+    quality_title: `الجودة فوق كل شيء`,
+    validation_text: `نفحص كل مُدخل ونعالج كل حالة استثنائية ونلتقط كل خطأ برسالة واضحة. يجب ألا يتعطل التطبيق أبداً بسبب شيء كتبه المستخدم أو لمسه.`,
+    validation_title: `التحقق أولاً`,
+    planning_text: `لا نبرمج بالحظ. قبل فتح المحرر نحدد ما يجب أن يفعله التطبيق وكيف تتصل أجزاؤه وما الذي قد يسوء. الخطة الواضحة تعني كوداً أنظف ومفاجآت أقل وتطبيقات يسهل تطويرها.`,
+    planning_title: `التخطيط هو الأساس`,
+    acp_protocol: `منهج ACP`,
+    people_first_text: `نصمّم تطبيقات بسيطة وسريعة وموثوقة، واضعين المستخدمين الحقيقيين في الاعتبار لا المطورين فقط. التطبيق الرائع يبدو سهلاً حتى لو كان الكود خلفه معقداً.`,
+    people_first_title: `مصمَّمة لأشخاص حقيقيين`,
+    content_text: `عبر ACP-Studio على يوتيوب وإنستغرام نحوّل الكود إلى دروس مرئية واضحة. لا نكتفي بعرض ما ينجح، بل نشرح سبب نجاحه ليتعلم المبتدئون بالطريقة الصحيحة من اليوم الأول.`,
+    content_title: `صناعة المحتوى`,
+    core_text: `نكتب بلغة Python كوداً نظيفاً كائني التوجه، مع تركيز قوي على التحقق من المدخلات. هدفنا بناء تطبيقات وأنظمة متينة لا تنهار تحت الضغط. وتتيح لنا Python العمل بسرعة دون التخلي عن التنظيم.`,
+    core_title: `Python في الصميم`,
+    what_we_do: `ماذا نفعل`,
+    language: `اللغة`,
     /* navigation + footer */
     home: `الرئيسية`,
-    c_projects: `مشاريع C++${LRM}`,
+    c_projects: `المشاريع`,
     youtube_studio: `استوديو يوتيوب`,
     contact: `تواصل معنا`,
     main_menu: `القائمة الرئيسية`,
@@ -38,24 +55,24 @@
     connect: `التواصل`,
     email: `البريد الإلكتروني`,
     instagram: `إنستغرام`,
-    github: `جيت هاب`,
+    github: `GitHub`,
     youtube: `يوتيوب`,
     building_great_code_takes_time: `" بناء كود رائع يستغرق وقتاً... <svg class="icon" aria-hidden="true"><use href="icons.svg#time"></use></svg> "`,
-    "2026_zeyad_adel_architected_with": `© 2026 Zeyad Adel. صُمّمت بذكاء خالص | "جميع الحقوق محفوظة".`,
+    "2026_acp_studio_architected_with": `© 2026 ACP-Studio. صُمّمت بذكاء خالص | "جميع الحقوق محفوظة".`,
     privacy_policy: `سياسة الخصوصية`,
     privacy_policy_2: `سياسة الخصوصية`,
     terms_conditions: `الشروط والأحكام`,
     cookies: `الكوكيز`,
 
     /* index.html */
-    acp_studio_c_projects_and: `ACP-Studio: مشاريع C++${LRM} ومحتوى يوتيوب من Zeyad Adel.`,
-    c_developer_technical_creator: `مطوّر C++${LRM} وصانع محتوى تقني`,
-    crafting_elegant_solutions_in_c: `صياغة حلول أنيقة بلغة C++${LRM} والأنظمة منخفضة المستوى. بناء معمارية قابلة للتوسع. إنشاء محتوى يعلّم ويُلهم الجيل القادم من الشباب.`,
-    view_my_work: `عرض أعمالي`,
-    what_s_next: `ما التالي!`,
-    what_s_next_2: `ما التالي`,
-    systems_code_showcase: `عرض الأنظمة والأكواد`,
-    a_curated_collection_of_projects: `مجموعة منتقاة من المشاريع، تُظهر التصميم النظيف، وتحسين الأداء، والتفكير على مستوى الأنظمة.`,
+    acp_studio_c_projects_and: `ACP-Studio: استوديو لإنتاج التطبيقات باستخدام Python.`,
+    c_developer_technical_creator: `استوديو لإنتاج التطبيقات`,
+    crafting_elegant_solutions_in_c: `نصمّم التطبيقات ونبنيها وننشرها باستخدام Python، ونبسّط مفاهيم البرمجة المعقدة للمجتمع العربي من خلال محتوى مرئي عالي الجودة.`,
+    view_my_work: `استعرض أعمالنا`,
+    what_s_next: `ما القادم؟`,
+    what_s_next_2: `ما القادم`,
+    systems_code_showcase: `مشاريعنا`,
+    a_curated_collection_of_projects: `يبدأ كل مشروع بفكرة على الورق، وتوضح كل بطاقة اللغة المستخدمة فيه.`,
     validation: `التحقق`,
     login_app: `تطبيق تسجيل الدخول`,
     a_c_project_that_validates: `مشروع بلغة C++${LRM} يتحقق من صحة أسماء المستخدمين. يتأكد من أن المُدخل ليس فارغاً وأنه يحتوي على حروف ومسافات فقط.`,
@@ -67,21 +84,21 @@
     a_lightweight_c_network_analyzer: `محلل شبكة خفيف بلغة C++${LRM} لنظامي Windows وLinux يختبر زمن الاستجابة ويفحص شبكتك ويتتبع أجهزتك، بواجهة سطر أوامر فقط`,
     mathematics: `الرياضيات`,
     advanced_calculator: `الآلة الحاسبة المتقدمة`,
-    c_calculator_contain_complex_calculation: `آلة حاسبة بلغة C++${LRM} تتضمن عمليات حسابية معقدة ودوال أُسّية مع دعم المصفوفات والمزيد من الميزات`,
+    c_calculator_contain_complex_calculation: `آلة حاسبة بلغة C++‎ تتعامل مع العمليات الحسابية المعقدة والدوال الأُسّية والمصفوفات وغيرها.`,
     still_in_production_not_finished: `لا يزال قيد الإنتاج، لم يكتمل بعد`,
     commercial: `تجاري`,
-    computer_store: `متجر الحاسوب`,
+    computer_store: `متجر الحواسيب`,
     an_object_oriented_c_computer: `متجر لقطع الحاسوب موجّه للكائنات بلغة C++${LRM} لسطر الأوامر، مع سلة تسوق وفحوصات توافق وإيصالات.`,
-    creating_in_depth_technical_content: `إنشاء محتوى تقني معمّق حول معمارية C++${LRM} وبرمجة الأنظمة ومبادئ تصميم البرمجيات.`,
-    building_a_lock_free_queue: `بناء طابور خالٍ من الأقفال`,
-    a_deep_dive_into_synchronization: `غوص عميق في أوليات المزامنة وعمليات المقارنة والتبديل (compare-and-swap) والأنماط العملية لهياكل البيانات المتزامنة. شاهد كيف نبني بنية تحتية بمستوى الإنتاج من المبادئ الأولى.`,
+    creating_in_depth_technical_content: `دروس مرئية واضحة عن Python وبناء التطبيقات. نعرض ما ينجح ونشرح السبب.`,
+    building_a_lock_free_queue: `دروس Python في الطريق`,
+    a_deep_dive_into_synchronization: `نجهّز دروساً تشرح كيف نخطّط تطبيقاتنا ونتحقق من مدخلاتها ونبنيها، ليتعلم المبتدئون بالطريقة الصحيحة من اليوم الأول.`,
     watch_on_youtube: `شاهد على يوتيوب`,
     channel_stats: `إحصائيات القناة`,
     subscribers: `المشتركون`,
     views: `المشاهدات`,
     videos: `الفيديوهات`,
-    recent_focus: `التركيز الأخير`,
-    c_standards_evolution_systems_design: `تطور معايير C++${LRM}، وأنماط تصميم الأنظمة، وتقنيات التزامن الحديثة.`,
+    recent_focus: `تركيزنا الحالي`,
+    c_standards_evolution_systems_design: `كتابة كود Python نظيف كائني التوجه، والتحقق من المدخلات، وتصميم التطبيقات.`,
     latest_video: `أحدث فيديو`,
 
     /* company.html */
@@ -89,27 +106,24 @@
     company_details_and_the_people: `تفاصيل الشركة والأشخاص خلفها.`,
     building_great_code_takes_time_2: `"بناء كود رائع يستغرق وقتاً... ☕⚙️"`,
     description: `الوصف`,
-    about_the_company: `عن الشركة`,
-    acp_studio_is_an_independent: `ACP-Studio استوديو مستقل لتطوير البرمجيات يركّز على بناء مشاريع إبداعية عالية الجودة ومشاركة المعرفة عبر يوتيوب. نؤمن بالكود النظيف والأفكار المبتكرة وفهم كيفية عمل الأشياء من الداخل. بدءاً من C++${LRM}، نتوسع في تقنيات مثل Flutter وDart وPython، ونواصل تطوير مهاراتنا وإنشاء مشاريع أكثر تقدماً. مهمتنا بسيطة: "ابنِ. تعلّم. أبدِع." ونجعل البرمجة أسهل فهماً للجميع.`,
+    about_the_company: `من هي ACP-Studio؟`,
+    acp_studio_is_an_independent: `ACP-Studio استوديو لإنتاج التطبيقات. نصمّم التطبيقات ونبنيها وننشرها، ونبسّط مفاهيم البرمجة المعقدة للمجتمع العربي من خلال محتوى مرئي عالي الجودة. يبدأ كل تطبيق نصنعه بفكرة على الورق وينتهي منتجاً مكتملاً يمكن للناس تثبيته واستخدامه، ونشارك الرحلة ونشرحها في الطريق.`,
     base: `المقر`,
-    dubai_uae: `دبي ، الإمارات العربية المتحدة`,
-    acp_studio_is_based_in: `يقع مقر ACP-Studio في دبي، الإمارات العربية المتحدة، مع فريق عن بُعد يعمل عبر دول مختلفة. وتُعدّ مصر قاعدتنا التشغيلية الرئيسية، حيث تجمع المواهب والإبداع لتطوير مشاريع البرمجيات والمحتوى التعليمي.`,
+    dubai_uae: `القاهرة، مصر`,
+    acp_studio_is_based_in: `يقع مقر ACP-Studio في القاهرة، مصر، ويعمل معنا فريق عن بُعد من دول مختلفة. وتُعدّ مصر قاعدتنا التشغيلية الرئيسية، حيث تجتمع المواهب والإبداع لتطوير المشاريع البرمجية والمحتوى التعليمي.`,
     founded: `التأسيس`,
-    founded_in_march_2024_by: `تأسست في مارس 2024 على يد Zeyad Adel، وقضت ACP-Studio سنواتها الأولى في بناء المعرفة وصقل نهجها. الآن، نحن مستعدون لمشاركة ما تعلمناه وتحقيق رؤيتنا..`,
+    founded_in_march_2024_by: `تأسست ACP-Studio في مارس 2024، وقضت سنواتها الأولى في بناء المعرفة وصقل نهجها. والآن نحن مستعدون لمشاركة ما تعلمناه وتحقيق رؤيتنا.`,
     field: `المجال`,
-    industry_or_main_work: `الصناعة أو العمل الرئيسي`,
-    software_development_programming_educati: `تطوير البرمجيات وتعليم البرمجة. بناء مشاريع البرمجيات، واستكشاف لغات البرمجة، وتطوير التطبيقات، وإنشاء محتوى تعليمي من خلال دروس عملية ومقاطع فيديو على يوتيوب.`,
+    industry_or_main_work: `القطاع أو النشاط الرئيسي`,
+    software_development_programming_educati: `إنتاج التطبيقات وتعليم البرمجة: تصميم التطبيقات وبناؤها ونشرها، والتعليم عبر يوتيوب وإنستغرام.`,
     team: `الفريق`,
-    one_vision_different_countries_one: `رؤية واحدة - دول مختلفة - فريق واحد`,
+    one_vision_different_countries_one: `بالعمل الجماعي تتحقق الأحلام`,
     developer: `مطوّر`,
     egypt: `مصر`,
-    leading_acp_studio_s_development: `يقود التوجه التطويري والتعليمي لـ ACP-Studio`,
-    marketing_manger: `مدير التسويق`,
-    indonesia: `إندونيسيا`,
-    managing_acp_studio_s_social: `يدير منصات التواصل الاجتماعي لـ ACP-Studio وحضورها على الإنترنت`,
-    editor: `محرر`,
-    united_kingdom: `المملكة المتحدة`,
-    responsible_for_video_editing_and: `مسؤول عن تحرير الفيديو وصياغة محتوى ACP-Studio`,
+    leading_acp_studio_s_development: `يقود مسار التطوير والتعليم في ACP-Studio`,
+    marketing_manger: `مصمم Figma`,
+    indonesia: `تركيا`,
+    managing_acp_studio_s_social: `يقود تصميم مشاريع ACP-Studio`,
 
     /* login.html */
     log_in_acp_studio: `تسجيل الدخول · ACP-Studio`,
@@ -121,24 +135,6 @@
     continue_to_the_site: `المتابعة إلى الموقع`,
     by_continuing_you_agree_to: `بمتابعتك فإنك توافق على <a href="terms.html">الشروط والأحكام</a> و<a href="privacy.html">سياسة الخصوصية</a>. لدينا أيضاً صفحة <a href="cookies.html">الكوكيز</a>.`,
 
-    /* closing.html */
-    acp_studio_is_closing_acp: `ACP-Studio سيُغلق · ACP-Studio`,
-    closing_notice: `إشعار الإغلاق`,
-    important_notice: `إشعار مهم`,
-    acp_studio_is_closing_soon: `ACP-Studio سيُغلق قريباً`,
-    thank_you_for_logging_in: `شكراً لتسجيل دخولك. قبل أن تتابع، نريد أن نكون صادقين معك بشأن الوجهة التي يتجه إليها الموقع.`,
-    no_new_content: `لا محتوى جديد`,
-    there_is_nothing_more_to: `لا يوجد المزيد لتجده في الموقع الرئيسي. لا توجد مشاريع أو فيديوهات جديدة مخطط لها، وما تراه هناك هو كل ما هناك.`,
-    closing_soon: `الإغلاق قريباً`,
-    the_site_and_the_studio: `سيتم إغلاق الموقع والاستوديو. ليس لدينا موعد محدد بعد، لكنه لن يبقى متاحاً على الإنترنت طويلاً.`,
-    the_reason: `السبب`,
-    this_is_because_of_financial: `هذا بسبب مشاكل مالية. لا نستطيع تغطية تكاليف إبقاء الاستوديو والموقع قيد التشغيل.`,
-    your_data: `بياناتك`,
-    as_of_time_datetime_2026: `اعتباراً من <time datetime="2026-11-23">23 نوفمبر 2026</time>، تم حذف جميع البيانات التي جمعناها من المستخدمين قبل هذا التاريخ نهائياً من قاعدة بياناتنا. ويشمل ذلك عناوين البريد الإلكتروني وسجلات تسجيل الدخول وأي معلومات أخرى مرتبطة بحسابك أو نشاطك على الموقع.`,
-    thank_you_to_everyone_who: `شكراً لكل من زار وشاهد ودعم ACP-Studio. لقد كان ذلك يعني لنا الكثير حقاً. مشاريع الكود على <a href="https://github.com/ACP-Studio/ACP-Studio" target="_blank" rel="noopener noreferrer">GitHub</a> منفصلة عن هذا الموقع، لذا لا يزال بإمكانك استخدامها.`,
-    take_a_look: `ألقِ نظرة`,
-    questions_about_your_data_write: `أسئلة حول بياناتك؟ اكتب إلى <a href="mailto:za8398866@gmail.com">za8398866@gmail.com</a>.`,
-
     /* coming-soon.html */
     coming_soon_acp_studio: `قريباً · ACP-Studio`,
     coming_soon: `قريباً`,
@@ -149,7 +145,7 @@
     under_development_acp_studio: `قيد التطوير · ACP-Studio`,
     site_updating: `قيد التحديث`,
     site_updating_acp_studio: `قيد التحديث · ACP-Studio`,
-    the_site_is_still_being: `الموقع قيد التحديث. سيكون متاحاً في <time datetime="2027-01-01T00:00:00+04:00"><strong>1 يناير 2027 الساعة 12:00 صباحاً</strong></time> بتوقيت الإمارات (GMT+4).`,
+    the_site_is_still_being: `ACP-Studio يعود من جديد. سيكون متاحاً في <time datetime="2026-12-25T01:00:00+04:00"><strong>25 ديسمبر 2026 الساعة 1:00 صباحاً</strong></time> بتوقيت الإمارات (GMT+4).`,
     days: `أيام`,
     hours: `ساعات`,
     minutes: `دقائق`,
@@ -158,24 +154,20 @@
 
     /* privacy.html */
     privacy_policy_acp_studio: `سياسة الخصوصية · ACP-Studio`,
-    last_updated_november_23_2026: `آخر تحديث: 23 نوفمبر 2026`,
+    last_updated_november_23_2026: `آخر تحديث: 24 ديسمبر 2026`,
     "1_who_we_are": `1. من نحن`,
-    acp_studio_is_a_company: `ACP-Studio شركة يديرها Zeyad Adel. تعرض مشاريع C++${LRM} ومحتوى يوتيوب. في هذه السياسة.`,
+    acp_studio_is_a_company: `ACP-Studio استوديو صغير لإنتاج التطبيقات. توضح هذه السياسة كيف نتعامل مع بياناتك.`,
     "2_what_we_collect": `2. ما الذي نجمعه`,
     strong_your_email_address_strong: `<strong>عنوان بريدك الإلكتروني.</strong> تكتبه في صفحة تسجيل الدخول. وهو المعلومة الشخصية الوحيدة التي نطلبها.`,
     strong_a_sign_in_time: `<strong>وقت تسجيل الدخول.</strong> يخزّن متصفحك لحظة تسجيل دخولك، مع بريدك الإلكتروني، حتى يتذكرك الموقع.`,
-    we_do_not_ask_for: `لا نطلب اسمك أو كلمة مرورك أو رقم هاتفك أو موقعك أو بيانات الدفع. وقد يحتفظ مزوّد الاستضافة لدينا بسجلات الخادم القياسية (مثل عنوان IP ونوع المتصفح) لأغراض الأمان ولإبقاء الموقع قيد التشغيل.`,
+    we_do_not_ask_for: `لا نجمع أي بيانات شخصية . لا نطلب اسمك أو كلمة مرور أو رقم هاتفك أو موقعك أو بيانات الدفع. قد يحتفظ مزوّد الاستضافة بسجلات الخادم المعتادة (مثل عنوان IP ونوع المتصفح) لأغراض الأمان وتشغيل الموقع.`,
     "3_why_we_ask_for": `3. لماذا نطلب بريدك الإلكتروني`,
-    you_need_an_email_address: `تحتاج إلى عنوان بريد إلكتروني لدخول الموقع. نستخدمه من أجل:`,
-    let_real_people_in_and: `السماح للأشخاص الحقيقيين بالدخول والاحتفاظ بقائمة بالأشخاص الذين يستخدمون الموقع فعلاً، بدلاً من الزيارات الآلية المجهولة (البوتات)؛`,
-    know_roughly_how_many_people: `معرفة عدد الأشخاص الذين يصل إليهم الموقع والقناة بشكل تقريبي؛`,
-    contact_you_about_acp_studio: `التواصل معك بخصوص ACP-Studio، إذا احتجنا إلى ذلك يوماً (على سبيل المثال، تغيير مهم في الموقع).`,
-    asking_for_an_email_address: `طلب عنوان بريد إلكتروني يجعل من الأصعب على السكربتات الآلية البسيطة تصفح الموقع ونسخه. في الوقت الحالي نتحقق من أن العنوان مكتوب بشكل صحيح. لا نرسل رابط تأكيد بعد، لذلك لا يمكننا ضمان أن كل عنوان يعود إلى الشخص الذي كتبه. وقد نضيف خطوة تأكيد لاحقاً.`,
-    we_do_not_sell_your: `لا نبيع بريدك الإلكتروني ولا نؤجّره ولا نشاركه لأغراض الإعلانات. ولا نرسل رسائل تسويقية اليوم. وإذا تغيّر ذلك يوماً، فسنخبرك أولاً وستتمكن من إلغاء الاشتراك.`,
+    you_need_an_email_address: `نستخدم بريدك الإلكتروني فقط للتأكد من أن من يدخل الموقع شخص حقيقي وليس برنامجاً آلياً. لا نستخدمه للتسويق أو لأي غرض آخر.`,
+    we_do_not_sell_your: `للتحقق من بريدك نرسل إليه رمزاً يُستخدم مرة واحدة عند تسجيل الدخول. لا نبيع بريدك الإلكتروني ولا نؤجره ولا نشاركه لأغراض إعلانية.`,
     "4_where_your_data_is": `4. أين تُخزَّن بياناتك`,
-    strong_in_our_database_strong: `<strong>في قاعدة بياناتنا.</strong> يُحفظ بريدك الإلكتروني لدى مزوّد قاعدة البيانات لدينا ، وقد يحتفظ به على خوادم خارج بلدك.`,
+    strong_in_our_database_strong: `<strong>في قاعدة بياناتنا.</strong> يُحفظ بريدك الإلكتروني لدى مزوّد قاعدة البيانات لدينا.`,
     "5_other_services_the_site": `5. خدمات أخرى يستخدمها الموقع`,
-    the_site_s_fonts_and: `تأتي خطوط الموقع وأيقوناته من ملفات الموقع نفسه، لذلك لا تستطيع أي شركة أخرى رؤية زيارتك أثناء التصفح. تُستخدم خدمتان خارجيتان عند تسجيل الدخول. مزوّد قاعدة البيانات لدينا ، يخزّن بريدك الإلكتروني. أما Cloudflare Turnstile فهو اختبار CAPTCHA يتحقق من أنك شخص وليس بوتاً؛ ولهذا الفحص تتلقى Cloudflare عنوان IP الخاص بك وبعض التفاصيل عن متصفحك، وقد تحتفظ بعناصر صغيرة في متصفحك. نحن لا نتحكم في هذه الخدمات، لذا يُرجى قراءة سياساتها الخاصة. تأخذك الروابط إلى GitHub وYouTube إلى مواقع أخرى لها سياسات خصوصية خاصة بها، ولا نتحكم فيها.`,
+    the_site_s_fonts_and: `تأتي خطوط الموقع وأيقوناته من ملفات الموقع نفسه، لذلك لا تستطيع أي شركة أخرى رؤية زيارتك أثناء التصفح. تُستخدم خدمتان خارجيتان عند تسجيل الدخول. مزوّد قاعدة البيانات لدينا، Supabase، يخزّن بريدك الإلكتروني. أما Cloudflare Turnstile فهو اختبار CAPTCHA يتحقق من أنك شخص وليس بوتاً؛ ولهذا الفحص تتلقى Cloudflare عنوان IP الخاص بك وبعض التفاصيل عن متصفحك، وقد تحتفظ بعناصر صغيرة في متصفحك. نحن لا نتحكم في هذه الخدمات، لذا يُرجى قراءة سياساتها الخاصة. تأخذك الروابط إلى GitHub وYouTube إلى مواقع أخرى لها سياسات خصوصية خاصة بها، ولا نتحكم فيها.`,
     "6_how_long_we_keep": `6. المدة التي نحتفظ فيها بالبيانات`,
     we_keep_your_email_for: `نحتفظ ببريدك الإلكتروني ما دام الموقع قيد التشغيل أو حتى تطلب منا حذفه، أيهما أسبق.`,
     "7_your_rights": `7. حقوقك`,
@@ -183,9 +175,7 @@
     "8_changes_to_this_policy": `8. تغييرات على هذه السياسة`,
     we_may_update_this_policy: `قد نحدّث هذه السياسة. يوضح التاريخ في الأعلى آخر مرة تغيّرت فيها.`,
     "9_contact": `9. التواصل`,
-    questions_or_requests_a_href: `أسئلة أو طلبات: <a href="mailto:za8398866@gmail.com">za8398866@gmail.com</a>`,
-    "10_end_of_operations": `10. نهاية العمليات`,
-    due_to_unforeseen_financial_difficulties: `نظراً لصعوبات مالية غير متوقعة، لم تعد شركتنا قادرة على مواصلة عملياتها، وسيتم إغلاق موقعنا قريباً. وكجزء من هذه العملية، قمنا بحذف جميع بيانات المستخدمين المخزّنة سابقاً نهائياً. وسيتم أيضاً حذف أي بيانات مستخدمين متبقية نهائياً بمجرد إغلاق الموقع رسمياً. نود أن نطمئنك بأن خصوصيتك وأمان بياناتك يظلان أولوية. إضافةً إلى ذلك، يُمنح لك إذن كامل للوصول إلى الكود المصدري الخاص بنا واستخدامه وتعديله دون قيود. نقدّر بصدق ثقتكم ودعمكم وتعاونكم طوال رحلتنا. شكراً لكونكم جزءاً من مجتمعنا.`,
+    questions_or_requests_a_href: `أسئلة أو طلبات: <a href="mailto:acpstudiosmail@gmail.com">acpstudiosmail@gmail.com</a>`,
 
     /* terms.html */
     terms_conditions_acp_studio: `الشروط والأحكام · ACP-Studio`,
@@ -193,7 +183,7 @@
     "1_agreement": `1. الاتفاقية`,
     by_logging_in_to_or: `بتسجيل دخولك إلى ACP-Studio أو باستخدامه، فإنك توافق على هذه الشروط. إذا كنت لا توافق، فلا تستخدم الموقع.`,
     "2_what_the_site_is": `2. ما هو الموقع`,
-    acp_studio_is_a_small: `ACP-Studio شركة صغيرة يديرها Zeyad Adel، تضم مشاريع C++${LRM} ومعلومات عن قناة على يوتيوب. بعض الأجزاء، مثل مقاطع يوتيوب.`,
+    acp_studio_is_a_small: `ACP-Studio استوديو صغير لإنتاج التطبيقات. يعرض الموقع مشاريعنا ومعلومات عن قناة على يوتيوب. بعض الأجزاء، مثل مقاطع يوتيوب، غير متاحة بعد.`,
     "3_logging_in": `3. تسجيل الدخول`,
     you_log_in_with_an: `تسجّل الدخول باستخدام عنوان بريد إلكتروني. لا توجد كلمة مرور.`,
     use_your_own_real_email: `استخدم عنوان بريدك الإلكتروني الحقيقي الخاص بك. لا تستخدم عنوان شخص آخر.`,
@@ -204,7 +194,7 @@
     try_to_break_overload_or: `محاولة تعطيل أمان الموقع أو إغراقه أو التحايل عليه.`,
     submit_false_fake_or_someone: `إرسال عناوين بريد إلكتروني كاذبة أو مزيفة أو تخص شخصاً آخر.`,
     use_the_site_for_anything: `استخدام الموقع في أي شيء غير قانوني أو ضار.`,
-    we_will_block_access_to: `سنحظر الوصول عن أي شخص يخالف هذه القواعد، دون إشعار.`,
+    we_will_block_access_to: `سنمنع أي شخص يخالف هذه القواعد من الوصول إلى الموقع، دون إشعار.`,
     "5_ownership": `5. الملكية`,
     the_design_text_images_and: `التصميم والنصوص والصور والفيديوهات على هذا الموقع مملوكة لـ ACP-Studio ما لم يُذكر خلاف ذلك. لا يجوز لك نسخها أو إعادة استخدامها دون إذن. وتخضع مشاريع الكود المرتبطة على GitHub للترخيص المعروض في كل مستودع.`,
     "6_links_to_other_sites": `6. روابط إلى مواقع أخرى`,
@@ -216,9 +206,7 @@
     "9_governing_law": `9. القانون الحاكم`,
     these_terms_are_governed_by: `تخضع هذه الشروط لقوانين مصر، ما لم يمنحك قانونك المحلي حقوقاً لا يمكن التنازل عنها.`,
     "10_contact": `10. التواصل`,
-    questions_about_these_terms_a: `أسئلة حول هذه الشروط: <a href="mailto:za8398866@gmail.com">za8398866@gmail.com</a>`,
-    "11_end_of_operations": `11. نهاية العمليات`,
-    our_company_has_officially_ceased: `لقد أوقفت شركتنا عملياتها رسمياً، لذا فإن هذه القواعد والإرشادات لم تعد سارية. إذا أردت معرفة المزيد عن كيفية التعامل مع بياناتك المخزّنة، فراجع سياسة الخصوصية لدينا.`,
+    questions_about_these_terms_a: `أسئلة حول هذه الشروط: <a href="mailto:acpstudiosmail@gmail.com">acpstudiosmail@gmail.com</a>`,
 
     /* cookies.html */
     cookies_acp_studio: `الكوكيز · ACP-Studio`,
@@ -229,14 +217,12 @@
     strong_acpstudiouser_strong_your_email: `<strong>acpStudioUser</strong>: عنوان بريدك الإلكتروني ووقت تسجيل دخولك. يُبقيك مسجّل الدخول، فلا تحتاج إلى كتابة بريدك في كل صفحة. لا يمكن للموقع أن يعمل بدونه، لأن تسجيل الدخول مطلوب.`,
     strong_acplang_strong_your_language: `<strong>acpLang</strong>: اختيارك للغة (الإنجليزية أو العربية). يعمل الموقع بدونه ويعرض الإنجليزية بدلاً منه.`,
     this_item_stays_on_your: `يبقى عنصر تسجيل الدخول على جهازك لمدة تصل إلى 30 يوماً، أو حتى تسجّل الخروج أو تمسح بيانات متصفحك، أيهما أسبق. ويبقى عنصر اللغة حتى تمسح بيانات متصفحك.`,
-    "3_other_services": `3. خدمات أخرى`,
-    the_fonts_and_icons_are: `تُقدَّم الخطوط والأيقونات من هذا الموقع، لذلك فإن التصفح لا يتصل بأي شركة أخرى. تُستخدم خدمتان خارجيتان عند تسجيل الدخول: Supabase، قاعدة البيانات التي تخزّن بريدك الإلكتروني، وCloudflare Turnstile، وهو اختبار CAPTCHA يتحقق من أنك شخص. وعندما يتصل متصفحك بهما، يمكنهما رؤية عنوان IP الخاص بك وقد تحتفظان بسجلاتهما الخاصة. وقد تحتفظ Turnstile أيضاً بعناصر صغيرة في متصفحك لإجراء فحصها. نحن لا نتحكم في هذه الخدمات. يُرجى قراءة سياساتها الخاصة للاطلاع على التفاصيل.`,
-    "4_how_to_remove_or": `4. كيفية إزالته أو حظره`,
+    "4_how_to_remove_or": `3. كيفية إزالته أو حظره`,
     use_the_log_out_link: `استخدم رابط تسجيل الخروج في القائمة أعلى الصفحة. فهو يحذف عنصر تسجيل الدخول.`,
     or_clear_the_site_data: `أو امسح بيانات الموقع من إعدادات متصفحك. وعندها ستضطر إلى تسجيل الدخول من جديد لاستخدام الموقع.`,
     if_you_block_site_data: `إذا حظرت بيانات الموقع بالكامل، فلن تتمكن من تسجيل الدخول.`,
-    "5_contact": `5. التواصل`,
-    questions_a_href_mailto_za8398866: `أسئلة: <a href="mailto:za8398866@gmail.com">za8398866@gmail.com</a>. المزيد حول كيفية استخدامنا لبريدك الإلكتروني في <a href="privacy.html">سياسة الخصوصية</a>.`
+    "5_contact": `4. التواصل`,
+    questions_a_href_mailto_za8398866: `أسئلة: <a href="mailto:acpstudiosmail@gmail.com">acpstudiosmail@gmail.com</a>. المزيد حول كيفية استخدامنا لبريدك الإلكتروني في <a href="privacy.html">سياسة الخصوصية</a>.`
   };
 
   /* ------------------------------------------------------------------ */
@@ -250,7 +236,7 @@
     },
 
     island_home: { en: "Home", ar: AR.home },
-    island_projects: { en: "C++ Projects", ar: AR.c_projects },
+    island_projects: { en: "Projects", ar: AR.c_projects },
     island_studio: { en: "YouTube Studio", ar: AR.youtube_studio },
     island_contact: { en: "Contact", ar: AR.contact },
 
@@ -406,13 +392,12 @@
     button.type = "button";
     button.id = "langToggle";
     button.className = "lang-toggle";
-    var icon = document.createElement("span");
-    icon.setAttribute("aria-hidden", "true");
-    icon.textContent = "\uD83C\uDF10"; // 🌐 (no text on the button, only the icon)
-    button.appendChild(icon);
-    var status = island.querySelector(".island-status");
-    if (status && status.nextSibling) island.insertBefore(button, status.nextSibling);
-    else island.appendChild(button);
+    button.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">' +
+      '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></svg>' +
+      '<span class="lang-toggle-label"></span>';
+    // inside the menu when the page has one
+    (island.querySelector(".island-nav") || island).appendChild(button);
     button.addEventListener("click", function () {
       set(current === "ar" ? "en" : "ar");
     });
@@ -423,6 +408,7 @@
     var label = t("toggle_label");
     button.setAttribute("aria-label", label);
     button.title = label;
+    button.lastChild.textContent = current === "ar" ? "English" : "العربية";
   }
 
   function set(lang, persist) {
