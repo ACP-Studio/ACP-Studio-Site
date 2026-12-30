@@ -143,10 +143,9 @@ body::after {
 
 body::before {
   background:
-    url("bg.svg") center / cover no-repeat,
+    url("bg-blur.webp") center / cover no-repeat,
     linear-gradient(180deg, #121c1a 0%, #2a3631 55%, #36432e 100%);
-  animation: bgDrift 48s ease-in-out infinite alternate;
-  will-change: transform;
+  transform: translateZ(0); /* still background on its own layer */
 }
 
 body::after {
@@ -1290,9 +1289,7 @@ footer {
   display: grid;
   place-items: center;
   padding: 1.25rem;
-  background: rgba(4, 8, 6, 0.4);
-  backdrop-filter: blur(24px) saturate(150%);
-  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  background: rgba(4, 8, 6, 0.68);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -1315,17 +1312,16 @@ footer {
   width: min(100%, 420px);
   padding: 2.25rem 1.75rem 1.75rem;
   border-radius: 36px;
-  background-color: rgba(8, 16, 13, 0.6);
+  background-color: rgba(20, 32, 26, 0.94);
   background-image: var(--panel-fill);
   border: 1px solid var(--border-glass);
-  backdrop-filter: var(--blur-panel);
-  -webkit-backdrop-filter: var(--blur-panel);
   box-shadow: var(--panel-shadow);
   display: flex;
   flex-direction: column;
   gap: 1rem;
   text-align: center;
   opacity: 0;
+  will-change: transform, opacity;
   transform: translateY(56px) scale(0.86);
   transition:
     transform 1000ms var(--ease-spring-strong),
@@ -1801,6 +1797,15 @@ html[data-auth="out"] body .dynamic-island .lang-toggle {
   }
 }
 
+/* no live blur on the large panels, on phones too */
+.intro-section,
+.projects-section > .container,
+.studio-section > .container,
+footer > .container {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
 /* ---------- Opening animations, with the values from SafeVault ----------
    Qt OutCubic = cubic-bezier(0.215, 0.61, 0.355, 1). Only opacity and
    transform move, so this stays smooth. */
@@ -1821,13 +1826,13 @@ html[data-auth="out"] body .dynamic-island .lang-toggle {
 
 /* main panes: 700ms, 110ms apart */
 .fade-in-up.visible {
-  animation: svEnter 700ms var(--sv-ease) backwards;
+  animation: svEnter 450ms var(--sv-ease) backwards;
 }
-.fade-in-up.visible:nth-child(2) { animation-delay: 110ms; }
-.fade-in-up.visible:nth-child(3) { animation-delay: 220ms; }
-.fade-in-up.visible:nth-child(4) { animation-delay: 330ms; }
-.fade-in-up.visible:nth-child(5) { animation-delay: 440ms; }
-.fade-in-up.visible:nth-child(6) { animation-delay: 550ms; }
+.fade-in-up.visible:nth-child(2) { animation-delay: 60ms; }
+.fade-in-up.visible:nth-child(3) { animation-delay: 120ms; }
+.fade-in-up.visible:nth-child(4) { animation-delay: 180ms; }
+.fade-in-up.visible:nth-child(5) { animation-delay: 240ms; }
+.fade-in-up.visible:nth-child(6) { animation-delay: 300ms; }
 
 /* side panes come in from 80px left and right (wide screens only) */
 @media (min-width: 1025px) {
