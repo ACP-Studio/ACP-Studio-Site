@@ -249,8 +249,8 @@ function cancelSmoothScroll() {
   window.addEventListener(type, cancelSmoothScroll, { passive: true }),
 );
 
-function easeInOutQuart(t) {
-  return t < 0.5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2;
+function easeOutCubic(t) {
+  return 1 - (1 - t) ** 3; // starts moving at once, slows at the end
 }
 
 function smoothScrollTo(target) {
@@ -269,14 +269,14 @@ function smoothScrollTo(target) {
     return;
   }
 
-  const duration = Math.min(1900, Math.max(1000, Math.abs(distance) * 0.75));
+  const duration = Math.min(600, Math.max(300, Math.abs(distance) * 0.35));
   const root = document.documentElement;
   const t0 = performance.now();
   root.style.scrollBehavior = "auto";
 
   const step = (now) => {
     const p = Math.min((now - t0) / duration, 1);
-    window.scrollTo(0, startY + distance * easeInOutQuart(p));
+    window.scrollTo(0, startY + distance * easeOutCubic(p));
     if (p < 1) {
       scrollFrame = requestAnimationFrame(step);
     } else {
