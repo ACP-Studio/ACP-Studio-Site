@@ -1864,3 +1864,84 @@ body:is(.legal-page, .dev-page, .login-page, .soon-page)::before {
   font-weight: 600;
   color: var(--text-tertiary);
 }
+
+/* ---------- Motion extras ----------
+   Only transform, translate, scale and opacity move, so the GPU does the work.
+   Scroll effects are driven by CSS, with no JavaScript on each frame.
+   Browsers without support just skip them. */
+@media (prefers-reduced-motion: no-preference) {
+  /* soft cross-fade between pages */
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 220ms;
+  }
+
+  @supports (animation-timeline: view()) {
+    /* reading progress line at the top */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 3px;
+      z-index: 2000;
+      pointer-events: none;
+      background: var(--ivory, #f2f6ef);
+      transform-origin: 0 50%;
+      animation: scrollProgress linear both;
+      animation-timeline: scroll(root);
+    }
+    html[dir="rtl"] body::after {
+      transform-origin: 100% 50%;
+    }
+    body.login-page::after {
+      content: none;
+    }
+
+    /* hero text drifts away as you scroll down */
+    .intro-content {
+      animation: heroLeave linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+
+    /* big panels grow into place as they arrive */
+    .projects-section > .container,
+    .studio-section > .container {
+      animation: panelArrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+
+    /* footer columns rise one after another */
+    .footer-content > * {
+      animation: footerRise linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 100%;
+    }
+    .footer-content > :nth-child(2) {
+      animation-range: entry 30% cover 30%;
+    }
+    .footer-content > :nth-child(3) {
+      animation-range: entry 50% cover 35%;
+    }
+  }
+}
+
+@keyframes scrollProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes heroLeave {
+  to { translate: 0 -48px; opacity: 0.25; }
+}
+@keyframes panelArrive {
+  from { scale: 0.94; translate: 0 32px; }
+  to { scale: 1; translate: 0 0; }
+}
+@keyframes footerRise {
+  from { opacity: 0; translate: 0 36px; }
+  to { opacity: 1; translate: 0 0; }
+}
