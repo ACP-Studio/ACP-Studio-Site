@@ -765,3 +765,67 @@ if (loginForm) {
     }, prefersReducedMotion ? 0 : 700);
   });
 }
+
+/* ---------- Smooth mouse-wheel scrolling ----------
+   Gives a mouse wheel a soft glide. Touch screens, trackpads, zoom and
+   "reduce motion" keep the browser's own scrolling. The loop stops when idle. */
+(function () {
+  if (prefersReducedMotion || !canHover) return;
+
+  const EASE_MS = 110; // higher = longer glide
+  let target = 0;
+  let current = 0;
+  let frame = 0;
+  let last = 0;
+  let trackpadUntil = 0;
+
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+  }
+
+  function scrollsItself(el) {
+    for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+      if (el.scrollHeight > el.clientHeight + 1 &&
+          /(auto|scroll)/.test(getComputedStyle(el).overflowY)) return true;
+    }
+    return false;
+  }
+
+  function step(now) {
+    // someone else moved the page (scrollbar, link): let go
+    if (Math.abs(window.scrollY - current) > 3) return stop();
+    const dt = Math.min(now - last, 50);
+    last = now;
+    current += (target - current) * (1 - Math.exp(-dt / EASE_MS));
+    const done = Math.abs(target - current) < 0.5;
+    if (done) current = target;
+    window.scrollTo({ top: current, behavior: "instant" });
+    current = window.scrollY;
+    if (done || (Math.abs(target - current) < 1)) return stop();
+    frame = requestAnimationFrame(step);
+  }
+
+  window.addEventListener("wheel", (e) => {
+    if (e.defaultPrevented || e.ctrlKey || e.shiftKey) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    const delta = e.deltaY * (e.deltaMode === 1 ? 33 : 1);
+    const now = performance.now();
+    if (e.deltaMode === 0 && Math.abs(delta) < 50) trackpadUntil = now + 400;
+    if (now < trackpadUntil) return stop();
+    if (document.querySelector(".confirm-overlay.open") || scrollsItself(e.target)) return;
+
+    e.preventDefault();
+    if (!frame) {
+      target = current = window.scrollY;
+      last = now;
+    }
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    target = Math.min(Math.max(target + delta, 0), max);
+    if (!frame) frame = requestAnimationFrame(step);
+  }, { passive: false });
+
+  ["mousedown", "keydown", "touchstart"].forEach((type) =>
+    window.addEventListener(type, stop, { passive: true }),
+  );
+})();
